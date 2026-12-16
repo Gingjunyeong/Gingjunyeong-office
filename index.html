@@ -1456,7 +1456,7 @@
         h('div', { class: 'dialog-id' },
           h('span', { class: 'dialog-avatar', style: { background: 'linear-gradient(135deg,' + (st.color || meta.color) + ',' + (st.accent || meta.color) + ')' }, text: st.avatar || '' }),
           h('div', { style: { minWidth: '0' } },
-            h('h2', { id: 'dialogTitle' }, st.name || panel, ' ', h('small', { text: st.englishName || '' })),
+            h('h2', { id: 'dialogTitle' }, st.name || panel, (st.englishName && st.englishName !== st.name) ? h('small', { text: st.englishName }) : null),
             h('p', { class: 'dialog-role', text: [st.role, st.roleEn].filter(Boolean).join(' · ') })
           )
         )
