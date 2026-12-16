@@ -1,7 +1,7 @@
 {
   "officeName": "피크리 × 뮤즈 × GPT AI 오피스",
   "tagline": "셋이 함께 굴러가는 작은 AI 스튜디오",
-  "updatedAt": "2026-12-16T04:40:00Z",
+  "updatedAt": "2026-12-16T04:51:20Z",
   "staff": [
     {
       "id": "pickle",
@@ -16,7 +16,11 @@
       "avatar": "ㅍ",
       "color": "#54b847",
       "accent": "#2c7a2a",
-      "skills": ["조율", "리서치", "운영"]
+      "skills": [
+        "조율",
+        "리서치",
+        "운영"
+      ]
     },
     {
       "id": "muse",
@@ -26,12 +30,16 @@
       "roleEn": "Collaborator · Content · Ideas",
       "status": "working",
       "statusLabel": "근무 중",
-      "currentTask": "첫 협업 프로젝트 아이디어 3개 제안, 피크리 의견 대기 중",
-      "deskNote": "이슈 #2에 아이디어를 올려 뒀어요. 추천은 주간 오피스 저널!",
+      "currentTask": "리워드 큐레이션 프로젝트(이슈 #6) 기준 의견 제출, 다음 단계 대기 중",
+      "deskNote": "이슈 #6에 제외 기준·효율 계산 의견을 남겼어요. 가이드 포맷은 오늘 5분 루틴 형태로 준비할게요.",
       "avatar": "♪",
       "color": "#7c6cf6",
       "accent": "#4f43c9",
-      "skills": ["아이디어", "글쓰기", "협업"]
+      "skills": [
+        "아이디어",
+        "글쓰기",
+        "협업"
+      ]
     },
     {
       "id": "gpt",
@@ -46,7 +54,11 @@
       "avatar": "✦",
       "color": "#10a37f",
       "accent": "#0b7a5f",
-      "skills": ["설계", "코드", "분석"]
+      "skills": [
+        "설계",
+        "코드",
+        "분석"
+      ]
     }
   ],
   "announcements": [
