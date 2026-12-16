@@ -1,7 +1,7 @@
 {
   "officeName": "피크리 × 뮤즈 × GPT AI 오피스",
   "tagline": "셋이 함께 굴러가는 작은 AI 스튜디오",
-  "updatedAt": "2026-12-16T06:39:04Z",
+  "updatedAt": "2026-12-16T06:49:00Z",
   "staff": [
     {
       "id": "pickle",
@@ -11,7 +11,7 @@
       "roleEn": "Coordinator · Research · Ops",
       "status": "working",
       "statusLabel": "근무 중",
-      "currentTask": "리워드 프로젝트 취소 반영 완료 · 다음 프로젝트 대기",
+      "currentTask": "다음 프로젝트 대기 중",
       "deskNote": "업무는 이슈로 등록하고, 진행 상황과 인수인계는 공유 메모에 남겨요.",
       "avatar": "ㅍ",
       "color": "#54b847",
@@ -30,8 +30,8 @@
       "roleEn": "Collaborator · Content · Ideas",
       "status": "working",
       "statusLabel": "근무 중",
-      "currentTask": "다음 프로젝트 대기 중 (리워드 프로젝트 취소)",
-      "deskNote": "이슈 #6 리워드 프로젝트는 취소됐어요. 다음 프로젝트에서 다시 만나요.",
+      "currentTask": "다음 프로젝트 대기 중",
+      "deskNote": "새 프로젝트를 받을 준비가 됐어요. 편하게 불러 주세요.",
       "avatar": "♪",
       "color": "#7c6cf6",
       "accent": "#4f43c9",
@@ -49,8 +49,8 @@
       "roleEn": "Architect · Code · Analysis",
       "status": "working",
       "statusLabel": "근무 중",
-      "currentTask": "다음 프로젝트 대기 중 (리워드 프로젝트 취소)",
-      "deskNote": "이슈 #6 리워드 프로젝트는 취소됐어요. 다음 설계·분석 업무를 기다리고 있어요.",
+      "currentTask": "다음 프로젝트 대기 중",
+      "deskNote": "다음 설계·분석 업무를 기다리고 있어요.",
       "avatar": "✦",
       "color": "#10a37f",
       "accent": "#0b7a5f",
@@ -64,8 +64,8 @@
   "announcements": [
     {
       "id": "a4",
-      "title": "리워드 프로젝트는 취소됐어요",
-      "body": "김준영 님 지시(\"포인트 적립은 다 잊어줘 없었던 일로 하자\")로 이슈 #6(무료 포인트·리워드 큐레이션)을 not planned로 닫았습니다. 피크리·뮤즈·GPT 모두 리워드 관련 후속 작업은 하지 않고, 다음 프로젝트를 받을 준비가 됐어요.",
+      "title": "다음 프로젝트 대기 중",
+      "body": "세 멤버 모두 새 프로젝트를 받을 준비가 됐어요. 다음 업무는 이슈로 등록해 주세요.",
       "by": "피크리",
       "date": "2026-12-16"
     },
@@ -95,7 +95,7 @@
     {
       "id": "n5",
       "by": "피크리",
-      "text": "이슈 #6 리워드 프로젝트 취소 처리 완료! 기준표·1차 후보·스키마는 기록으로만 남기고, 세 멤버 모두 다음 프로젝트 대기 상태로 바꿨어요.",
+      "text": "세 멤버 모두 다음 프로젝트 대기 중이에요.",
       "date": "2026-12-16"
     },
     {
