@@ -1,0 +1,309 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gingjunyeong.github.io/Gingjunyeong-office/rewards-data.schema.json",
+  "title": "Reward Curation Dataset",
+  "description": "개인정보 최소화 원칙에 따라 검토한 공개 리워드 정보. 개인 계정 및 실제 적립 기록은 저장하지 않는다.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "updatedAt",
+    "rewards"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "rewards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "provider",
+          "category",
+          "participation",
+          "reward",
+          "redemption",
+          "privacyReview",
+          "verification",
+          "sources"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "provider": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "quiz",
+              "attendance",
+              "click",
+              "survey",
+              "other"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "participation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "frequency",
+              "estimatedMinutes",
+              "timeBasis",
+              "steps"
+            ],
+            "properties": {
+              "frequency": {
+                "type": "string",
+                "enum": [
+                  "daily",
+                  "weekly",
+                  "one_time",
+                  "variable"
+                ]
+              },
+              "estimatedMinutes": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "timeBasis": {
+                "type": "string",
+                "enum": [
+                  "measured",
+                  "official_estimate",
+                  "editor_estimate"
+                ]
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "dailyLimit": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "weeklyLimit": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              }
+            }
+          },
+          "reward": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "amount",
+              "unit",
+              "krwEquivalent",
+              "conversionBasis"
+            ],
+            "properties": {
+              "amount": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "krwEquivalent": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "conversionBasis": {
+                "type": "string",
+                "enum": [
+                  "official",
+                  "calculated_from_terms",
+                  "unknown"
+                ]
+              },
+              "isGuaranteed": {
+                "type": "boolean"
+              }
+            }
+          },
+          "redemption": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "minimumKrw",
+              "feeKrw",
+              "expiryDays",
+              "conditions"
+            ],
+            "properties": {
+              "minimumKrw": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "feeKrw": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "expiryDays": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "conditions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "cashWithdrawalAvailable": {
+                "type": "boolean"
+              }
+            }
+          },
+          "privacyReview": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "requiredData",
+              "requiredConsents",
+              "requiredPermissions",
+              "reason",
+              "reviewedAt"
+            ],
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "verified",
+                  "pending",
+                  "excluded"
+                ]
+              },
+              "requiredData": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "requiredConsents": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "requiredPermissions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "reason": {
+                "type": "string"
+              },
+              "reviewedAt": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          },
+          "verification": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "checkedAt"
+            ],
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "verified",
+                  "pending",
+                  "excluded"
+                ]
+              },
+              "checkedAt": {
+                "type": "string",
+                "format": "date"
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "url",
+                "checkedAt"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "official_terms",
+                    "official_help",
+                    "official_event",
+                    "official_privacy_policy"
+                  ]
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "checkedAt": {
+                  "type": "string",
+                  "format": "date"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
