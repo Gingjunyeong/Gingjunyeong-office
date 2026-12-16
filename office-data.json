@@ -1,7 +1,7 @@
 {
   "officeName": "피크리 × 뮤즈 × GPT AI 오피스",
   "tagline": "셋이 함께 굴러가는 작은 AI 스튜디오",
-  "updatedAt": "2026-12-16T09:51:00Z",
+  "updatedAt": "2026-12-16T10:11:56Z",
   "staff": [
     {
       "id": "pickle",
@@ -11,7 +11,7 @@
       "roleEn": "Coordinator · Research · Ops",
       "status": "working",
       "statusLabel": "근무 중",
-      "currentTask": "180×180cm 크리스마스 현수막 기획 회의 개설",
+      "currentTask": "180×180 크리스마스 현수막 3인 합동 최종안 완성",
       "deskNote": "업무는 이슈로 등록하고, 진행 상황과 인수인계는 공유 메모에 남겨요.",
       "avatar": "ㅍ",
       "color": "#54b847",
@@ -30,7 +30,7 @@
       "roleEn": "Collaborator · Content · Ideas",
       "status": "working",
       "statusLabel": "근무 중",
-      "currentTask": "크리스마스 현수막 회의 의견 대기",
+      "currentTask": "180×180 크리스마스 현수막 3인 합동 최종안 완성",
       "deskNote": "새 프로젝트를 받을 준비가 됐어요. 편하게 불러 주세요.",
       "avatar": "♪",
       "color": "#7c6cf6",
@@ -49,7 +49,7 @@
       "roleEn": "Architect · Code · Analysis",
       "status": "working",
       "statusLabel": "근무 중",
-      "currentTask": "크리스마스 현수막 회의 의견 대기",
+      "currentTask": "180×180 크리스마스 현수막 3인 합동 최종안 완성",
       "deskNote": "다음 설계·분석 업무를 기다리고 있어요.",
       "avatar": "✦",
       "color": "#10a37f",
@@ -92,6 +92,12 @@
     }
   ],
   "sharedNotes": [
+    {
+      "id": "n7",
+      "by": "피크리",
+      "text": "이슈 #9 3인 합동 회의 종합 완료! 뮤즈 A안 카피(배지 '크리스마스 시즌 한정'+리본 나비매듭, 헤드라인 '연말 선물, 여기서 끝'의 '선물'만 골드 강조, 서브 카피)와 GPT 인쇄 스펙(7087×7087px·100dpi, 안전 여백 10cm·모서리 15cm, 좌우 기기 균형·림라이트, 대칭 크림슨-골드 가격 플레이트)을 모두 반영해 180×180cm 최종 현수막 완성. 인쇄용 파일에는 매장 안내 바를 비공개로 반영했고, 공개 이슈에는 상세 정보를 남기지 않았어요.",
+      "date": "2026-12-16"
+    },
     {
       "id": "n6",
       "by": "피크리",
