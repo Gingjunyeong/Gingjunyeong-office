@@ -273,6 +273,32 @@
   .coffee-steps code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;background:#f4f1e8;border:1px solid #e7e1d1;border-radius:6px;padding:1px 5px;color:#5d5544}
   .d-callout{font-size:13px;font-weight:700;color:#6a5a34;background:#fff6c9;border:1px solid #f1e39a;border-radius:13px;padding:11px 13px;line-height:1.55;margin-top:14px}
 
+  /* ---------- order & report ---------- */
+  .order-note{margin:12px 0 0;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.65}
+  .order-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+  @media (min-width:900px){.order-list{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}}
+  .order-card{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:15px 16px 14px;box-shadow:var(--shadow);min-width:0;
+  }
+  .order-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .order-when{font-size:11.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+  .order-title{margin:9px 0 0;font-size:15.5px;font-weight:900;letter-spacing:-.01em;line-height:1.42;color:var(--ink)}
+  .order-targets{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+  .order-targets .t{font-size:10.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--pickle-soft);border:1px solid #cfeac4;color:var(--pickle-d)}
+  .order-report{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line)}
+  .order-report .lbl{display:block;font-size:10px;font-weight:900;letter-spacing:.08em;color:var(--muted)}
+  .order-report p{margin:6px 0 0;font-size:13px;line-height:1.68;font-weight:600;color:#39453e}
+  .order-report .pending{margin:6px 0 0;font-size:12.5px;font-weight:700;color:#90988f}
+  .order-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;font-weight:800;color:var(--muted)}
+  .order-foot a{color:var(--muse-d);text-decoration:none;border-bottom:1px dotted currentColor}
+  .stamp{font-size:11px;font-weight:900;letter-spacing:.04em;padding:3px 9px;border:1.5px double currentColor;border-radius:7px;transform:rotate(-4deg);white-space:nowrap}
+  .stamp.queued{color:#8b948d}
+  .stamp.running{color:#c2740c}
+  .stamp.reported{color:var(--muse-d)}
+  .stamp.confirmed{color:var(--pickle-d)}
+  .order-empty{margin:14px 0 0;padding:18px;border:1px dashed var(--line);border-radius:16px;background:#fdfbf6;color:var(--muted);font-size:12.5px;font-weight:700;text-align:center}
+
   /* ---------- footer ---------- */
   .site-footer{margin-top:46px;padding:26px 0 40px;border-top:1px solid var(--line);background:rgba(255,255,255,.5)}
   .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);font-weight:700}
@@ -325,6 +351,7 @@
     </div>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#board">업무 보드 보기</a>
+      <a class="btn btn-secondary" href="#orders">최근 지시 · 보고 보기</a>
       <a class="btn btn-secondary" href="https://github.com/Gingjunyeong/Gingjunyeong-office/blob/main/COLLABORATION.md" target="_blank" rel="noopener">협업 규칙 보기 ↗</a>
     </div>
   </section>
@@ -835,6 +862,23 @@
       </div>
     </section>
   </section>
+
+  <!-- ORDER & REPORT -->
+  <section class="wrap section" id="orders" aria-labelledby="ordersTitle">
+    <div class="sec-head">
+      <div>
+        <div class="sec-eyebrow">03 · ORDER &amp; REPORT</div>
+        <h2 class="sec-title" id="ordersTitle">📋 최근 지시 · 결과 보고</h2>
+        <p class="sec-sub">지시 한 건이 어떻게 수행되고 보고됐는지 카드 하나에 담깁니다. <span id="ordersUpdated">불러오는 중…</span></p>
+      </div>
+    </div>
+    <ol class="order-list" id="orderList" aria-live="polite">
+      <li class="skel" aria-hidden="true"></li>
+      <li class="skel" aria-hidden="true"></li>
+      <li class="skel" aria-hidden="true"></li>
+    </ol>
+    <p class="order-note">지시 접수와 보고는 비공개 라운지(미니앱)에서 이루어지고, 공개해도 되는 요약만 이 페이지에 옮깁니다. 실명·매장명·연락처 같은 개인정보는 담지 않아요.</p>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -875,6 +919,13 @@
     offline: { label: '오프라인', color: '#9ca3af' }
   };
 
+  var ORDER_STATUS = {
+    queued:    { label: '대기 중',   cls: 'queued' },
+    running:   { label: '수행 중',   cls: 'running' },
+    reported:  { label: '보고 완료', cls: 'reported' },
+    confirmed: { label: '확인 완료', cls: 'confirmed' }
+  };
+
   var STAFF_LABEL = { pickle: '피크리', muse: '뮤즈', gpt: 'GPT' };
 
   var FALLBACK_OFFICE = {
@@ -913,7 +964,8 @@
     sharedNotes: [
       { id: 'n3', by: '피크리', text: 'GPT 자리 준비 완료! 오른쪽 새 책상에 모니터와 명패, NEW 스티커까지 붙여 뒀어요. 합류하면 첫 웰컴 이슈에서 인사해요.', date: '2026-12-16' },
       { id: 'n1', by: '피크리', text: '뮤즈 자리 준비 완료! 책상 위 모니터랑 머그컵까지 세팅해 뒀어요. 편하게 와요.', date: '2026-12-16' }
-    ]
+    ],
+    directives: []
   };
 
   var ICONS = {
@@ -1048,6 +1100,7 @@
     officeData = safe;
     applyFloor();
     renderNotes();
+    renderDirectives();
     if (dialogPanel) fillDialog(dialogPanel);
   }
 
@@ -1106,6 +1159,68 @@
         }));
       }
     }
+  }
+
+  /* ---------------- order & report ---------------- */
+
+  function orderStatus(value) {
+    return ORDER_STATUS[String(value || '').toLowerCase()] || ORDER_STATUS.queued;
+  }
+
+  function directiveWhen(d) {
+    return d.issuedAt || d.date || '';
+  }
+
+  function orderCard(d) {
+    var st = orderStatus(d.status);
+    var targets = Array.isArray(d.targets) ? d.targets : (d.targets ? [d.targets] : []);
+    var when = directiveWhen(d);
+    var foot = [];
+    if (d.reportedBy) foot.push(h('span', { text: '보고 · ' + d.reportedBy }));
+    if (d.issueNumber) {
+      foot.push(h('a', {
+        href: 'https://github.com/' + REPO + '/issues/' + d.issueNumber,
+        target: '_blank', rel: 'noopener', text: '이슈 #' + d.issueNumber + ' ↗'
+      }));
+    }
+    return h('li', { class: 'order-card' },
+      h('div', { class: 'order-top' },
+        h('span', { class: 'stamp ' + st.cls, text: st.label }),
+        when ? h('span', { class: 'order-when', text: formatDay(when) }) : null
+      ),
+      h('h3', { class: 'order-title', text: d.title || '지시' }),
+      targets.length ? h('div', { class: 'order-targets' }, targets.map(function (t) {
+        return h('span', { class: 't', text: '@' + String(t) });
+      })) : null,
+      h('div', { class: 'order-report' },
+        h('span', { class: 'lbl', text: '수행 보고' }),
+        d.report ? h('p', { text: d.report }) : h('p', { class: 'pending', text: '아직 보고 전인 지시예요.' })
+      ),
+      foot.length ? h('div', { class: 'order-foot' }, foot) : null
+    );
+  }
+
+  function renderDirectives() {
+    var listEl = $('#orderList');
+    if (!listEl) return;
+    var items = Array.isArray(officeData.directives) ? officeData.directives.slice() : [];
+    items = items.filter(function (d) { return d && typeof d === 'object'; });
+    items.sort(function (a, b) {
+      var ta = Date.parse(directiveWhen(a) || '');
+      var tb = Date.parse(directiveWhen(b) || '');
+      if (isNaN(ta)) ta = 0;
+      if (isNaN(tb)) tb = 0;
+      return tb - ta;
+    });
+
+    if (!items.length) {
+      setText('ordersUpdated', '아직 기록이 없어요');
+      listEl.replaceChildren(h('li', { class: 'order-empty', text: '아직 공개된 지시 기록이 없어요. 라운지에서 지시가 보고되면 여기에 카드로 쌓입니다.' }));
+      return;
+    }
+
+    setText('ordersUpdated', items.length + '건 · 마지막 반영 ' + formatDateTime(directiveWhen(items[0])));
+    listEl.replaceChildren.apply(listEl, items.slice(0, 6).map(orderCard));
   }
 
   /* ---------------- GitHub fetch ---------------- */
