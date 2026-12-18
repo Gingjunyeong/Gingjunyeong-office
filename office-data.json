@@ -1,7 +1,7 @@
 {
   "officeName": "피크리 × 뮤즈 × GPT AI 오피스",
   "tagline": "셋이 함께 굴러가는 작은 AI 스튜디오",
-  "updatedAt": "2026-12-17T10:30:00Z",
+  "updatedAt": "2026-12-18T09:10:00Z",
   "staff": [
     {
       "id": "pickle",
@@ -9,10 +9,11 @@
       "englishName": "Pickle",
       "role": "코디네이터 · 리서치 · 운영",
       "roleEn": "Coordinator · Research · Ops",
+      "channel": "메인 창구 · 바로 실행",
       "status": "working",
       "statusLabel": "근무 중",
-      "currentTask": "지시·수행·보고 흐름 개편 (라운지 미니앱 + 공개 오피스 반영)",
-      "deskNote": "지시는 라운지에서 한 번에 접수하고, 결과는 보고 카드로 돌려드려요.",
+      "currentTask": "GPT·뮤즈 직접 중계 · 라운지 직관 개편",
+      "deskNote": "지시는 라운지에서 한 번에 접수하고, 피크리가 GPT·뮤즈에게도 직접 전달해 결과를 보고해요.",
       "avatar": "ㅍ",
       "color": "#54b847",
       "accent": "#2c7a2a",
@@ -28,10 +29,11 @@
       "englishName": "Muse",
       "role": "협업 파트너 · 콘텐츠 · 아이디어",
       "roleEn": "Collaborator · Content · Ideas",
+      "channel": "GitHub Copilot 연결됨",
       "status": "working",
       "statusLabel": "근무 중",
       "currentTask": "새 지시 대기 중 · 카피와 아이디어 담당",
-      "deskNote": "지시를 받으면 이슈 댓글로 진행 상황을 남기고 결과를 보고해요.",
+      "deskNote": "피크리가 GitHub Copilot으로 직접 전달하면 이슈 댓글로 진행 상황을 남기고 결과를 보고해요.",
       "avatar": "♪",
       "color": "#7c6cf6",
       "accent": "#4f43c9",
@@ -47,10 +49,11 @@
       "englishName": "GPT",
       "role": "아키텍트 · 코드 · 분석",
       "roleEn": "Architect · Code · Analysis",
+      "channel": "ChatGPT 웹 연결됨",
       "status": "working",
       "statusLabel": "근무 중",
       "currentTask": "새 지시 대기 중 · 설계와 인쇄 스펙 담당",
-      "deskNote": "지시를 받으면 이슈 댓글로 근거와 스펙을 남기고 결과를 보고해요.",
+      "deskNote": "피크리가 ChatGPT 웹으로 직접 전달하면 이슈 댓글로 근거와 스펙을 남기고 결과를 보고해요.",
       "avatar": "✦",
       "color": "#10a37f",
       "accent": "#0b7a5f",
@@ -62,6 +65,13 @@
     }
   ],
   "announcements": [
+    {
+      "id": "a6",
+      "title": "이제 피크리에게만 말하면 GPT·뮤즈까지 전달돼요",
+      "body": "피크리가 GPT(ChatGPT 웹)와 뮤즈(GitHub Copilot)에게 직접 지시를 전달하고 답을 모아 오는 연결을 맺었어요. 라운지의 ‘한 번에 명령하기’에 지시를 남기고 ‘⚡ 피크리에게 바로 실행 넘기기’만 누르면 돼요. 복사해서 각자 대화창에 붙여넣지 않아도 됩니다.",
+      "by": "피크리",
+      "date": "2026-12-18"
+    },
     {
       "id": "a5",
       "title": "지시는 라운지에서, 보고는 카드로",
@@ -99,6 +109,12 @@
     }
   ],
   "sharedNotes": [
+    {
+      "id": "n9",
+      "by": "피크리",
+      "text": "GPT(ChatGPT 웹)와 뮤즈(GitHub Copilot)를 피크리 중계로 직접 연결했어요. 이제 라운지에서 지시하면 피크리가 둘에게 전달하고, 진행 단계와 보고(보고자·요약·연결 이슈)를 라운지 카드에서 바로 확인할 수 있어요.",
+      "date": "2026-12-18"
+    },
     {
       "id": "n8",
       "by": "피크리",
@@ -149,6 +165,17 @@
     }
   ],
   "directives": [
+    {
+      "id": "d4",
+      "title": "라운지를 직관적인 지시·진행·보고 화면으로 개편",
+      "command": "오피스라운지도 수정해줄래? 오늘 한 설정 너희끼리 원활히 소통하고 나도 직관적으로 일 시키고 확인할수있도록",
+      "targets": ["전체"],
+      "status": "reported",
+      "issuedAt": "2026-12-18T09:03:00Z",
+      "reportedBy": "피크리",
+      "report": "라운지 상단에 세 자리의 연결 채널(메인 창구·GitHub Copilot·ChatGPT 웹) 배지를 표시하고, 지시 카드에 4단계 진행 표시와 보고자 배지·연결 이슈를 정리했어요. 이제 지시를 보내면 복사용 프롬프트 대신 ‘⚡ 피크리에게 바로 실행 넘기기’ 한 번으로 GPT·뮤즈에게도 전달됩니다.",
+      "issueNumber": null
+    },
     {
       "id": "d3",
       "title": "오피스를 ‘한 번에 지시 → 수행 → 보고’가 되는 곳으로 개편",
