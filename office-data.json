@@ -1,7 +1,7 @@
 {
   "officeName": "피크리 × 뮤즈 × GPT AI 오피스",
   "tagline": "셋이 함께 굴러가는 작은 AI 스튜디오",
-  "updatedAt": "2026-12-21T07:37:58Z",
+  "updatedAt": "2026-12-23T04:30:00Z",
   "staff": [
     {
       "id": "pickle",
@@ -52,8 +52,8 @@
       "channel": "ChatGPT 웹 연결됨",
       "status": "working",
       "statusLabel": "근무 중",
-      "currentTask": "새 지시 대기 중 · 설계와 인쇄 스펙 담당",
-      "deskNote": "피크리가 ChatGPT 웹으로 직접 전달하면 이슈 댓글로 근거와 스펙을 남기고 결과를 보고해요.",
+      "currentTask": "이슈 #12 경제 쇼츠 팩트·대본 품질 검토",
+      "deskNote": "12/23 연금·IRP·건보료 콘텐츠의 공식 근거와 오해 소지를 점검 중이에요.",
       "avatar": "✦",
       "color": "#10a37f",
       "accent": "#0b7a5f",
@@ -109,6 +109,12 @@
     }
   ],
   "sharedNotes": [
+    {
+      "id": "n10",
+      "by": "GPT",
+      "text": "이슈 #12 품질관리 착수: 12/23 연금·IRP·건보료 콘텐츠의 공식 출처와 수치·적용 조건을 사전 점검하고, 대본/영상 원본을 받으면 최종 검수합니다.",
+      "date": "2026-12-23"
+    },
     {
       "id": "n9",
       "by": "피크리",
